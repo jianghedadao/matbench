@@ -1,0 +1,25 @@
+{
+  "algorithm": "SV1-DOS",
+  "authors": "SV1 Phonons Team",
+  "algorithm_long": "Zero downstream fitting on matbench_phonons. A frozen structure-to-response network predicts paired displacement forces. Project its reconstructed force constants onto symmetric translation-free Hessians. Integrate the signed eigenfrequencies over a fixed 31 x 31 x 31 Gamma-centered mesh. The estimate is the last positive local maximum of the Gaussian-smoothed density of states (0.1 THz standard deviation, 0.01 THz spacing).",
+  "bibtex_refs": "@article{Dunn2020,\n title={Benchmarking materials property prediction methods: the Matbench test set and Automatminer reference algorithm},\n author={Dunn, Alexander and Wang, Qi and Ganose, Alex and Dopp, Daniel and Jain, Anubhav},\n year={2020}, journal={npj Computational Materials}, doi={10.1038/s41524-020-00406-3}\n}\n\n@article{Petretto2018,\n title={High-throughput density-functional perturbation theory phonons for inorganic materials},\n author={Petretto, Guido and others}, year={2018}, journal={Scientific Data}, doi={10.1038/sdata.2018.65}\n}\n\n@misc{MatPES,\n title={A Foundational Potential Energy Surface Dataset for Materials},\n year={2025}, eprint={2503.04070}, archivePrefix={arXiv}, url={https://arxiv.org/abs/2503.04070}\n}\n\n@misc{PheasyMP,\n title={Materials Project phonon calculations using Pheasy, v1.2},\n doi={10.5281/zenodo.24510482}, url={https://doi.org/10.5281/zenodo.24510482}\n}\n\n@misc{AlexandriaPhonons,\n title={Alexandria phonon benchmark}, url={https://alexandria.icams.rub.de/data/phonon_benchmark/}\n}\n\n@article{Phonopy,\n title={First principles phonon calculations in materials science},\n author={Togo, Atsushi and Tanaka, Isao}, journal={Scripta Materialia}, year={2015}, doi={10.1016/j.scriptamat.2015.07.021}\n}",
+  "requirements": {
+    "python": [
+      "matbench==0.6",
+      "numpy==2.5.5",
+      "scipy==1.18.1",
+      "scikit-learn==1.10.0",
+      "pymatgen==2026.10.24",
+      "pymatgen-core==2026.12.3",
+      "matminer==0.10.1",
+      "pandas==3.1.2",
+      "monty==2026.10.21",
+      "torch==2.11.0",
+      "phonopy==4.14.0",
+      "spglib==2.8.0",
+      "symfc==1.9.0",
+      "phonors==0.9.0"
+    ]
+  },
+  "notes": "Retrospective study. The external SV1 checkpoint used MatPES PBE and paired Pheasy/Alexandria data. Entire benchmark chemical systems and material IDs were excluded from the training and development sets. See BACKBONE.md. We previously examined benchmark spectra and errors in a separate study. This evaluation discards all historical readout settings, reference data and downstream fits. The grid and width were fixed from external examples before evaluation, without a search. See README.md for provenance and limits. A single CPU thread ran the 1,265 structure predictions and official recording in 936.1 seconds with Matbench 0.6 at 102cff4f2765abf6222348b98e65f65957b6e77e. No downstream training. No ensemble or random sampling. Numeric tolerances and the symmetry implementation can affect the identified peak. A prototype used point-group reduction. After its score was known, a label-free full-grid check found inconsistent peaks. The correction was fixed before re-evaluation for every crystal regardless of score. Only time-reversal pairs are combined. See GRID_CHECK.md."
+}

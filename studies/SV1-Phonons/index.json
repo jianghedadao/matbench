@@ -1,0 +1,31 @@
+{
+  "task": "matbench_phonons",
+  "official_revision": "102cff4f2765abf6222348b98e65f65957b6e77e",
+  "author": "SV1 Phonons Team",
+  "methods": {
+    "DOS": {
+      "supervision": "No downstream training",
+      "mae": 13.953295824800378,
+      "folds": [
+        14.505489308088077,
+        13.420528959237787,
+        14.604895334376884,
+        13.263858377342833,
+        13.97170714495631
+      ],
+      "manifest_sha256": "f6338385ab4fd046aac5cde79a1ebcb02855f18bcce2a8b8b3fb122df5136b09"
+    },
+    "Local": {
+      "supervision": "Training-fold peak labels",
+      "mae": 15.939921887160287,
+      "folds": [
+        15.565398864244615,
+        15.196182153530097,
+        16.57222505097236,
+        17.154913399602204,
+        15.210889967452161
+      ],
+      "manifest_sha256": "b7b538149b5b1fd251eef8c913da29eb88797303ef91214edb2a3a8d62a55dd8"
+    }
+  }
+}

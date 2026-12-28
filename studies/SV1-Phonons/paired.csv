@@ -1,0 +1,2 @@
+method,reference,mae_reduction_cm-1,lower_error_count,ties,higher_error_count,folds_improved,bootstrap_lower,bootstrap_upper
+DOS,Local,1.986626062359909,699,0,566,5,0.6936239486205267,3.238022682421702
