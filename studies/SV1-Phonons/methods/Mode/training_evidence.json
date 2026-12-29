@@ -1,0 +1,182 @@
+{
+  "algorithm": "SV1-Mode",
+  "training_environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.16.2",
+    "torch": "2.8.0"
+  },
+  "hardware": "one NVIDIA A100 per job, serial jobs",
+  "training_seconds": 61.23333921324229,
+  "folds": [
+    {
+      "fold": 0,
+      "train_size": 1012,
+      "test_size": 253,
+      "train_index_sha256": "f4177bc78d9ed02915c64ce2de1f888e1c34ed54659f7d68529619838481f3bb",
+      "snapshot_sha256": "4f6064791c5ee2f1e77fa7c0ccdc1747d68c77ec8f008ee2f1faa4d355709ff3",
+      "fit": {
+        "chosen_epoch": 10,
+        "inner_proxy_MAE": {
+          "10": 13.77958421342653,
+          "25": 13.942815926368457,
+          "50": 14.397914792391541,
+          "100": 14.578763532930868
+        },
+        "seconds": 11.600425563752651,
+        "splits": [
+          {
+            "held": "07ded183eda1c264960af03c83093a1eae23ceec33981a042504439fbfbc1b57",
+            "n_held": 338,
+            "train": "14a80b349689176d3087bdddaaa4c6d75ba2f235e1b307ca2e98d0ad46ac810b"
+          },
+          {
+            "held": "cbf7f11553b33a1989faf3e7cdd5c2c4230f343ce46f336d5319bd108615a8b3",
+            "n_held": 337,
+            "train": "c41aafaaaa40a879bf43de14f7ed0171f816ac1d5addb02f3f681577b197bda7"
+          },
+          {
+            "held": "aa237a0dd571b98a4d1eff31363a4f5a1701518b52e6b15498a4a6a3ed6d5048",
+            "n_held": 337,
+            "train": "614f36ceae859937634e91cb8604c587ff91f6721dd16a974604e2d1ef236606"
+          }
+        ]
+      }
+    },
+    {
+      "fold": 1,
+      "train_size": 1012,
+      "test_size": 253,
+      "train_index_sha256": "9c7c412296c07230ff9ee34ead05aab9e0c944c296c857c6fc22bc001973be37",
+      "snapshot_sha256": "faad97ae8fd48832341f02f0e46b9e94589c60224319d00ea3b8c022ef3f0923",
+      "fit": {
+        "chosen_epoch": 25,
+        "inner_proxy_MAE": {
+          "10": 13.56534054556248,
+          "25": 13.310702776173514,
+          "50": 13.659889296445709,
+          "100": 13.919353628052791
+        },
+        "seconds": 13.195515369996428,
+        "splits": [
+          {
+            "held": "6a1358eb98f72a06830a4e00288814cfd5608ccb0ec6b21b51a0c9feb41f7332",
+            "n_held": 338,
+            "train": "0420835e5ea2ba600638a21b7c3193835202d5ec602952381c1e1d94fd94cb06"
+          },
+          {
+            "held": "3fe7156230d46397e58744092303faaa6f40e023e28e7d60c6dd5f6702268db8",
+            "n_held": 337,
+            "train": "28479228333f18ab3bba54605cde1ec0d6c5645b471e9ed3797a235f7639edb0"
+          },
+          {
+            "held": "e72b3d11ecf4887de0bc1593ad504b71b9e808129a648c3eb6550d5bb9fc6ab1",
+            "n_held": 337,
+            "train": "2c5ee2c77dec6ead8d3c88e86ee528ab7484b8c5a7cd96047969a44bbe8d7d22"
+          }
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "train_size": 1012,
+      "test_size": 253,
+      "train_index_sha256": "f3286efa2ee633d5cbc402351deb54b6bc55bd0aa3aea228dacbe9ac533570eb",
+      "snapshot_sha256": "1564be192ef29c66fdf83c367560296457d67b5ca6cdb10f350143f1dd395efb",
+      "fit": {
+        "chosen_epoch": 10,
+        "inner_proxy_MAE": {
+          "10": 13.639225050341752,
+          "25": 14.349779907225484,
+          "50": 14.115314363033582,
+          "100": 13.96317254578859
+        },
+        "seconds": 11.516860275005456,
+        "splits": [
+          {
+            "held": "004375e168d2aa001ddeecc2767b43267fb4fc884a299e22d0e67b3f80b60241",
+            "n_held": 338,
+            "train": "f8e48e09cc8d6b224b603d20a0054da1ac50bb85ae6506c387fea5ca5fb30afd"
+          },
+          {
+            "held": "3a5648462c3b7df1fd5139d92f0f182f77084eae4c3f6ee933d4e7d1334d62a6",
+            "n_held": 337,
+            "train": "8b569ec29f05b8298c76f375bfc7d0dc8bfd6ca8a38dd700b7b10a64a708ec25"
+          },
+          {
+            "held": "abe8d493b4ebcaecfa6ed6cd51f219f8c5d2d8b246caf5216d449ac16d602ca8",
+            "n_held": 337,
+            "train": "adf75825cec3423a131db04b11ce10fcb3317ec0d600c60b8571d860a20c3c0e"
+          }
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "train_size": 1012,
+      "test_size": 253,
+      "train_index_sha256": "6026a645cd3f605d77b08d324f5568a2f00aefa10c5bdd80d577ad8367efd7d3",
+      "snapshot_sha256": "492eaabbedab767d102bf9b815f375e7cd4f31e0220359c63bd70cdabfaef209",
+      "fit": {
+        "chosen_epoch": 10,
+        "inner_proxy_MAE": {
+          "10": 14.025924663913191,
+          "25": 14.193182726532838,
+          "50": 14.523455848580564,
+          "100": 14.865148051770275
+        },
+        "seconds": 12.458793660625815,
+        "splits": [
+          {
+            "held": "e757ce61c97061d0b0f0186596bb7355b3d78e1345de277e559544e0f3134988",
+            "n_held": 338,
+            "train": "296914e71256404fcecf398e0480ab1d389d4afb1a382e9e396ca156c5777241"
+          },
+          {
+            "held": "a6be489b50827ccd08b765382b1fdcf8c8f8d0f32e83c21565c6c2215c0bb69c",
+            "n_held": 337,
+            "train": "0b1943364b26114b32a838c241e11daec17f72efaa99dd6d2be2dd7a59955927"
+          },
+          {
+            "held": "a3170a87acc69b17025629f01aac62cc8d6d5bdac2ee9898beaff9171a786299",
+            "n_held": 337,
+            "train": "587f22e7c96e968a537ca5ad91bac453e676e72348c5b12f29cabcbca1b4463e"
+          }
+        ]
+      }
+    },
+    {
+      "fold": 4,
+      "train_size": 1012,
+      "test_size": 253,
+      "train_index_sha256": "835e243af39fc5c3c5e4e455590c4c44954b43c4645c6e5a0e1aa2e51d4acc35",
+      "snapshot_sha256": "b2cb12b4199990125fa2dd5713905fa069434b46901f762c1b0b29c3e4c154cc",
+      "fit": {
+        "chosen_epoch": 25,
+        "inner_proxy_MAE": {
+          "10": 13.492354344398548,
+          "25": 13.40440451178099,
+          "50": 13.569514924807674,
+          "100": 13.722623608981872
+        },
+        "seconds": 12.461744343861938,
+        "splits": [
+          {
+            "held": "8ec0ba397fe76b457dfce4aac4f0ff7d6be0437ff66c3dd8e0b3d0dcc2efdcc8",
+            "n_held": 338,
+            "train": "6403e509fe9d80a8d6f1ec896a22dd2e6dc271fd40cafee0eec926df72c6e9ef"
+          },
+          {
+            "held": "2f753a566d28f996a46432407d615e5675bb1c8f310064dae2a6bfe89cdd06eb",
+            "n_held": 337,
+            "train": "2a1451a94b06dd9d623e4ab13fcbd37516813488b1d7953e344b559d9c3d16bf"
+          },
+          {
+            "held": "1e8c5db0e1fff614dd6702c95a1f479f8f81b5af04ed0f1e06258d93af767676",
+            "n_held": 337,
+            "train": "85710388d265c176abf220fa136cf76b1ebd955bbd4c2a93de0af752f37696b9"
+          }
+        ]
+      }
+    }
+  ]
+}

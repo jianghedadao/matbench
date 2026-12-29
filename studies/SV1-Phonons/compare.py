@@ -1,12 +1,40 @@
 """Post-record descriptive comparison of fixed predictions. No training code imports this file."""
 
+import argparse
+import gzip
+import hashlib
 import json
+from pathlib import Path
 import numpy as np
 from matbench import MatbenchBenchmark
 from materialize import ROOT, read, run
 
 
-def measure():
+def chemical_context(splits, source, keys, errors):
+    """Post-record diagnostic based only on the official split and element sets."""
+    seen = set()
+    counts = []
+    for f in range(5):
+        test = splits[f]
+        train = set(keys) - test
+        assert len(train) == 1012 and len(test) == 253
+        train_systems = {source[k][0] for k in train}
+        subset = {k for k in test if source[k][0] in train_systems}
+        assert not seen.intersection(subset)
+        counts.append(len(subset))
+        seen.update(subset)
+    group = np.array([k in seen for k in keys])
+    out = {"present_by_fold": counts}
+    for condition, mask in [("present", group), ("absent", ~group)]:
+        out[condition] = {
+            "n": int(mask.sum()),
+            "mae": {name: float(e[mask].mean()) for name, e in errors.items()},
+        }
+    assert 0 < len(seen) == sum(counts) < len(keys)
+    return out
+
+
+def measure(reference_bytes=None):
     run("all")
     index = read(ROOT / "index.json")
     methods = {}
@@ -75,6 +103,29 @@ def measure():
         ("Response", "DOS"),
         ("Response", "Mode"),
     ]
+    if reference_bytes is not None:
+        # Optional post-record benchmark comparison. Require one exact public artifact.
+        if hashlib.sha256(reference_bytes).hexdigest() != (
+            "ac30477687911b9ff28955c24e53fa26802b6d49f837b9b4db5d8aeb20fcfc82"
+        ):
+            raise ValueError("The reference differs from the pinned TabPFN-MatSelect-HYD release")
+        label = "TabPFN-MatSelect-HYD"
+        records = json.loads(gzip.decompress(reference_bytes))["tasks"]["matbench_phonons"]["results"]
+        fixed = {}
+        for f, test in splits.items():
+            row = records[f"fold_{f}"]["data"]
+            assert set(row) == test and not set(row).intersection(fixed)
+            fixed.update(row)
+        e = np.array([abs(fixed[k] - source[k][1]) for k in keys])
+        assert np.isfinite(e).all() and round(float(e.mean()), 4) == 24.9243
+        errors[label] = e
+        metrics[label] = dict(
+            mean=float(e.mean()),
+            median=float(np.median(e)),
+            p90=float(np.quantile(e, 0.9)),
+            folds=[float(e[fold == i].mean()) for i in range(5)],
+        )
+        pairs.extend((name, label) for name in methods)
     rows = []
     for name, base in pairs:
         if name not in errors or base not in errors:
@@ -99,7 +150,7 @@ def measure():
                 improved_folds=sum(bool(d[fold == f].mean() > 0.0) for f in range(5)),
             )
         )
-    return dict(
+    result = dict(
         n=len(keys),
         systems=len(lookup),
         seed=17,
@@ -107,7 +158,13 @@ def measure():
         metrics=metrics,
         contrasts=rows,
     )
+    if len(methods) == 5:
+        result["chemical_context"] = chemical_context(splits, source, keys, errors)
+    return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(), indent=2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reference", type=Path, help="Optional pinned public results.json.gz")
+    ref = parser.parse_args().reference
+    print(json.dumps(measure(None if ref is None else ref.read_bytes()), indent=2))

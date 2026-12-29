@@ -13,7 +13,19 @@
         13.263858377342833,
         13.97170714495631
       ],
-      "manifest_sha256": "f6338385ab4fd046aac5cde79a1ebcb02855f18bcce2a8b8b3fb122df5136b09"
+      "manifest_sha256": "6c35cd665c940fc3e1227ee822e57cf058623282a65beee35d2a41df536ebd9b"
+    },
+    "Mode": {
+      "supervision": "Training-fold peak labels",
+      "mae": 12.81190909529102,
+      "folds": [
+        14.226786214950623,
+        12.139308644128043,
+        12.636785046036248,
+        11.922948756640915,
+        13.133716814699284
+      ],
+      "manifest_sha256": "10ef7686c50ddb76130699678f90c87853bc342d83d74be5dd8be6ed54f457f0"
     },
     "Local": {
       "supervision": "Training-fold peak labels",
@@ -25,7 +37,31 @@
         17.154913399602204,
         15.210889967452161
       ],
-      "manifest_sha256": "b9bc71416f0a8df11cefa785801a2a3ddeaa1958f1fc876ecd478b2f7468d5ac"
+      "manifest_sha256": "d030881da7c0e00d32fe9479fd5471d21ed34052e0d75768c959004b34e7ff5b"
+    },
+    "Kernel": {
+      "supervision": "Training-fold peak labels",
+      "mae": 20.373293077488515,
+      "folds": [
+        20.725508801274685,
+        19.03001047782868,
+        21.55693679385766,
+        19.92755163819073,
+        20.62645767629081
+      ],
+      "manifest_sha256": "e20e3ee14976262568ba27b95bd83f6868c57c96822e1203e820671921263956"
+    },
+    "Response": {
+      "supervision": "Training-fold DFPT only",
+      "mae": 12.005971527409361,
+      "folds": [
+        12.0023477278744,
+        10.902854979287302,
+        13.052074928458193,
+        11.538056731634303,
+        12.534523269792613
+      ],
+      "manifest_sha256": "98e365388b9933f90ec8bc0d730f3d2466674cfb05a431b54d09685bf1949162"
     }
   }
 }

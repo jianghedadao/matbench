@@ -1,5 +1,7 @@
 # SV1-DOS for matbench_phonons
 
+**Retrospective evaluation.** Our upstream checkpoint was selected on separate materials with a peak metric whose settings had been informed by earlier work on public reference spectra. The [selection audit](BACKBONE.md#checkpoint-selection-and-retrospective-risk) covers all 55 candidates. This historical limitation applies even to methods with no DOS calculation downstream. No reported model or prediction was changed in this review.
+
 This is a zero-downstream-fit experiment. A single, frozen external model predicts forces from each input geometry. Brillouin-zone integration turns those forces into a last phonon DOS peak. The same predictor applies to all five test sets. No Matbench labels, training structures or per-fold parameters are needed to make a prediction.
 
 ## Reproduction
