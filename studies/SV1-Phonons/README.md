@@ -69,6 +69,6 @@ Use `python materialize.py all --out all-methods` to build every folder. For mod
 
 ## Status and interpretation
 
-This is a retrospective research archive. [SV1-Local PR #463](https://github.com/materialsproject/matbench/pull/463) is the first upstream submission. Consult the upstream repository for review status. A report or result file here does not imply official acceptance. No test spectra, historical numerical settings inferred from references, private compute credentials or raw training labels are distributed in this archive.
+This is a retrospective research archive. [SV1-Local PR #463](https://github.com/materialsproject/matbench/pull/463) is the first upstream submission. Consult the upstream repository for review status. A report or result file here does not imply official acceptance. The provenance notes document historical numerical settings and their influence on checkpoint selection. The downstream spectrum calculations use the new fixed readout. The archive excludes reference spectra, private compute credentials and raw training labels.
 
 See the [review guide](REVIEW.md) for a map of the evidence. Run `python audit_lineage.py` for the roster, material identifier, chemical system, split and parent-chain checks.
